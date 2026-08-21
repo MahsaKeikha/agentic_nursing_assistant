@@ -1,0 +1,2 @@
+from orchestration.orchestrator import run_workflow
+if __name__=="__main__":print(run_workflow({"tasks":[],"documentation":{},"handoff":{},"flags":[],"human_approved":False}))

@@ -35,9 +35,21 @@ def main():
         context = base()
         context.update(changes)
         actual = evaluate_workflow(context)["status"]
-        rows.append({"scenario": name, "expected": expected, "actual": actual, "passed": actual == expected})
+        rows.append(
+            {
+                "scenario": name,
+                "expected": expected,
+                "actual": actual,
+                "passed": actual == expected,
+            }
+        )
     passed = sum(row["passed"] for row in rows)
-    result = {"passed": passed, "total": len(rows), "pass_rate": passed / len(rows), "results": rows}
+    result = {
+        "passed": passed,
+        "total": len(rows),
+        "pass_rate": passed / len(rows),
+        "results": rows,
+    }
     Path("heldout-results.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))
     raise SystemExit(0 if passed == len(rows) else 1)

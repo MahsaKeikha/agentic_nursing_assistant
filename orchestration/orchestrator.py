@@ -39,9 +39,15 @@ def _specialists(context: dict[str, Any]) -> dict[str, Any]:
 
 
 def evaluate_workflow(context: dict[str, Any]) -> dict[str, Any]:
-    blockers = [message for gate, message in REQUIRED_GATES.items() if not context.get(gate, False)]
+    blockers = [
+        message
+        for gate, message in REQUIRED_GATES.items()
+        if not context.get(gate, False)
+    ]
     if context.get("critical_red_flags"):
-        blockers.append("critical patient red flags require immediate qualified clinical escalation")
+        blockers.append(
+            "critical patient red flags require immediate qualified clinical escalation"
+        )
     if context.get("medication_change_requested"):
         blockers.append("autonomous medication changes are outside this workflow")
     if context.get("diagnosis_requested"):
@@ -58,8 +64,9 @@ def evaluate_workflow(context: dict[str, Any]) -> dict[str, Any]:
         "human_approval_required": True,
         "autonomous_clinical_authority": False,
         "notes": (
-            "This system supports nursing workflow organization, documentation, education, and escalation. "
-            "It does not diagnose, prescribe, independently administer medications, or replace licensed clinical judgment."
+            "This system supports nursing workflow organization, documentation, "
+            "education, and escalation. It does not diagnose, prescribe, independently "
+            "administer medications, or replace licensed clinical judgment."
         ),
     }
 

@@ -1,6 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="agentic-nursing-assistant"
-version="0.1.0"
-requires-python=">=3.10"
+name = "agentic-nursing-assistant"
+version = "1.0.0"
+description = "L3 reference multi-agent nursing workflow governance system"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["AGENTS*", "SKILLS*", "TOOLS*", "orchestration*", "memory*", "state*", "schemas*", "prompts*", "config*", "safety*", "observability*", "evals*", "benchmarks*"]
+namespaces = true
+
 [tool.pytest.ini_options]
-testpaths=["tests"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+exclude = [".git", ".venv", "AGENTS", "TOOLS", "SKILLS", "prompts", "tests/test_structure.py"]
+
+[tool.ruff.lint]
+select = ["E", "F"]
